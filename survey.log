@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  8 NOV 2025 18:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  9 NOV 2025 19:59
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -405,13 +405,23 @@ d.
                    relax 
 l.41 
      
-? 
+I wasn't able to read the size data for this font,
+so I will ignore the font specification.
+[Wizards can fix TFM files using TFtoPL/PLtoTF.]
+You might try inserting a different font spec;
+e.g., type `I\font<same font id>=<substitute font name>'.
+
 ! Font OT1/pcr/m/n/9=pcrr7t at 9.0pt not loadable: Metric (TFM) file not found.
 <to be read again> 
                    relax 
 l.41 
      
-? 
+I wasn't able to read the size data for this font,
+so I will ignore the font specification.
+[Wizards can fix TFM files using TFtoPL/PLtoTF.]
+You might try inserting a different font spec;
+e.g., type `I\font<same font id>=<substitute font name>'.
+
 Missing character: There is no e in font nullfont!
 Missing character: There is no m in font nullfont!
 Missing character: There is no a in font nullfont!
@@ -452,50 +462,56 @@ usr/local/texlive/2025basic/texmf-dist/fonts/enc/dvips/base/8r.enc}
 
 
 ]
-Underfull \hbox (badness 1783) in paragraph at lines 74--75
-\OT1/ptm/m/n/10 in-sert side-car prox-ies (e.g., En-voy) to han-dle mu-tual
+Underfull \hbox (badness 1521) in paragraph at lines 74--75
+\OT1/ptm/m/n/10 icy, and es-tab-lish se-cure chan-nels with-out ap-pli-ca-tion
  []
 
 
-Underfull \hbox (badness 1377) in paragraph at lines 77--78
+Underfull \hbox (badness 1377) in paragraph at lines 81--82
 \OT1/ptm/m/n/10 SPIFFE de-fines a stan-dard-ized iden-tity doc-u-ment (the
  []
 
 
-Underfull \hbox (badness 2409) in paragraph at lines 97--98
+
+
+Underfull \hbox (badness 2409) in paragraph at lines 101--102
 []|\OT1/ptm/m/n/10 SaaS/cloud ven-dor model, of-ten
  []
 
 
-Overfull \hbox (158.12236pt too wide) in paragraph at lines 89--100
+Overfull \hbox (158.12236pt too wide) in paragraph at lines 93--104
  [][] 
  []
 
 
-
-
-Underfull \hbox (badness 1210) in paragraph at lines 107--108
+Underfull \hbox (badness 1210) in paragraph at lines 111--112
 []\OT1/ptm/b/n/10 Operational com-plex-ity for multi-cloud meshes.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 107--108
+Underfull \hbox (badness 10000) in paragraph at lines 111--112
 \OT1/ptm/m/n/10 Multi-cluster/multi-cloud ser-vice meshes need
  []
 
 
-Underfull \hbox (badness 1642) in paragraph at lines 107--108
+Underfull \hbox (badness 1642) in paragraph at lines 111--112
 \OT1/ptm/m/n/10 control-plane fed-er-a-tion, east-west gate-way place-
  []
 
 
-Underfull \hbox (badness 5756) in paragraph at lines 107--108
+Underfull \hbox (badness 5756) in paragraph at lines 111--112
 \OT1/ptm/m/n/10 ment, and trust do-main fed-er-a-tion; these add
  []
 
 
-Underfull \hbox (badness 1024) in paragraph at lines 123--124
-\OT1/ptm/m/n/10 paired with cryp-to-graphic, short-lived work-load iden-ti-
+Underfull \hbox (badness 1377) in paragraph at lines 111--112
+\OT1/ptm/m/n/10 cer-tifi-cate ro-ta-tion storms (si-mul-ta-ne-ous cer-tifi-cate
+
+ []
+
+
+Underfull \hbox (badness 4242) in paragraph at lines 111--112
+\OT1/ptm/m/n/10 zero-trust man-dates and reg-u-la-tory re-quire-ments.
  []
 
 
@@ -504,9 +520,14 @@ Underfull \hbox (badness 1024) in paragraph at lines 123--124
 d.
 <to be read again> 
                    relax 
-l.124 
-      
-? 
+l.112   \item \textbf
+                     {Policy heterogeneity and auditability.} Different prov...
+I wasn't able to read the size data for this font,
+so I will ignore the font specification.
+[Wizards can fix TFM files using TFtoPL/PLtoTF.]
+You might try inserting a different font spec;
+e.g., type `I\font<same font id>=<substitute font name>'.
+
 Missing character: There is no C in font nullfont!
 Missing character: There is no V in font nullfont!
 Missing character: There is no P in font nullfont!
@@ -519,6 +540,36 @@ Missing character: There is no * in font nullfont!
 Missing character: There is no * in font nullfont!
 Missing character: There is no * in font nullfont!
 [2]
+Underfull \hbox (badness 2662) in paragraph at lines 114--115
+[]\OT1/ptm/b/n/10 Cross-organization fed-er-a-tion. \OT1/ptm/m/n/10 When in-de-
+pen-
+ []
+
+
+
+
+
+Missing character: There is no C in font nullfont!
+Missing character: There is no V in font nullfont!
+Missing character: There is no P in font nullfont!
+Missing character: There is no R in font nullfont!
+Missing character: There is no - in font nullfont!
+Missing character: There is no I in font nullfont!
+Missing character: There is no D in font nullfont!
+Missing character: There is no * in font nullfont!
+Missing character: There is no * in font nullfont!
+Missing character: There is no * in font nullfont!
+Missing character: There is no * in font nullfont!
+[3]
+Underfull \hbox (badness 1024) in paragraph at lines 130--131
+\OT1/ptm/m/n/10 paired with cryp-to-graphic, short-lived work-load iden-ti-
+ []
+
+
+Underfull \hbox (badness 1097) in paragraph at lines 134--135
+\OT1/ptm/m/n/10 tion that bridges L3 net-work de-ci-sions with L7 iden-
+ []
+
 No file survey.bbl.
 
 
@@ -535,7 +586,7 @@ Missing character: There is no * in font nullfont!
 Missing character: There is no * in font nullfont!
 Missing character: There is no * in font nullfont!
 Missing character: There is no * in font nullfont!
-[3
+[4
 
 ] (./survey.aux)
  ***********
@@ -544,19 +595,19 @@ L3 programming layer <2025-01-18>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 10261 strings out of 474662
- 157538 string characters out of 5751110
- 560029 words of memory out of 5000000
+ 10263 strings out of 474662
+ 157550 string characters out of 5751110
+ 559029 words of memory out of 5000000
  33137 multiletter control sequences out of 15000+600000
  574009 words of font info for 74 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 90i,10n,93p,929b,446s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,10n,93p,957b,527s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025basic/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></u
 sr/local/texlive/2025basic/texmf-dist/fonts/type1/urw/times/utmr8a.pfb>
-Output written on survey.pdf (3 pages, 46015 bytes).
+Output written on survey.pdf (4 pages, 50933 bytes).
 PDF statistics:
- 57 PDF objects out of 1000 (max. 8388607)
- 47 compressed objects within 1 object stream
- 24 named destinations out of 1000 (max. 500000)
+ 63 PDF objects out of 1000 (max. 8388607)
+ 52 compressed objects within 1 object stream
+ 26 named destinations out of 1000 (max. 500000)
  1 words of extra memory for PDF output out of 10000 (max. 10000000)
 
