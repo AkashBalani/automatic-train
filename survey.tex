@@ -1,0 +1,132 @@
+% Survey: Hybrid-Cloud Routing with Security Context Propagation across VPC Boundaries
+% Target: CVPR-style paper (draft)
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+% CVPR packages
+\usepackage{cvpr}
+\usepackage{times}
+\usepackage{epsfig}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{array}
+
+% Include other packages
+\usepackage[pagebackref=true,breaklinks=true,letterpaper=true,colorlinks,bookmarks=false]{hyperref}
+
+% If you comment out the following line, you can see the review mode with page numbers
+\cvprfinalcopy % *** Uncomment this line for the final submission
+
+\def\cvprPaperID{****} % *** Enter the CVPR Paper ID here
+\def\httilde{\mbox{\tt\raisebox{-.5ex}{\symbol{126}}}}
+
+\begin{document}
+
+%%%%%%%%% TITLE
+\title{Systems for Hybrid-Cloud Routing with Security-Context Propagation across VPC Boundaries: A Survey}
+
+\author{Akash Balani (draft)\\
+Draft Institution\\
+{\tt\small email@example.com}
+% For a paper whose authors are all at the same institution,
+% omit the following lines up until the closing ``}''.
+% Additional authors and addresses can be added with ``\and'',
+% just like the second author.
+% To save space, use either the email address or home page, not both
+}
+
+\maketitle
+
+%%%%%%%%% ABSTRACT
+\begin{abstract}
+Hybrid and multi-cloud deployments are increasingly common for modern distributed applications. Routing between Virtual Private Clouds (VPCs), cloud regions, and on-premises networks creates challenges for both connectivity and security: network paths cross administrative boundaries while applications require secure identity and policy context to be preserved end-to-end. This survey organizes and compares existing approaches to hybrid-cloud routing and security-context (identity/policy) propagation across VPC boundaries. We examine network-level solutions (VPC peering, Transit Gateway), application/service-level solutions (service meshes, SPIFFE/SPIRE), and hybrid orchestration patterns. We identify gaps — notably the lack of a vendor-agnostic standard that unifies routing, identity propagation, and policy enforcement across administrative clouds — and propose research directions. 
+\end{abstract}
+
+%%%%%%%%% BODY TEXT
+\section{Introduction}
+Enterprises and cloud native applications increasingly span multiple VPCs, cloud providers, and on-premise datacenters. The routing required to interconnect these domains is often solved using provider primitives (VPC peering, Transit Gateway) and VPN/IPSec links, but such network-level connectivity typically lacks a consistent mechanism for propagating application workload identity and higher-level security context (service identity, tenant id, fine-grained policy) across administrative boundaries. In modern zero-trust models, identity — not IP address — should be the primary basis for trust decisions, and therefore identity and policy must travel with requests across VPC/region/provider boundaries. This paper surveys systems and approaches that address routing at scale and the propagation of security context across VPC boundaries. 
+
+\section{Background and problem statement}
+\subsection{Routing primitives in cloud environments}
+Cloud providers offer primitives for cross-VPC connectivity. For example, AWS Transit Gateway acts as a regional virtual router to connect multiple VPCs and on-prem networks at layer-3 and supports route propagation and centralized hubs for inspection and routing policies. Such transit solutions are scalable for many VPCs but are typically network-centric and address reachability rather than application identity propagation. :contentReference[oaicite:5]{index=5}
+
+\subsection{Security context propagation}
+Security context propagation refers to carrying identity and policy metadata (service identity, tenant information, tokens, attestation data) alongside or integrated with application requests so that downstream services — possibly across VPCs — can enforce correct access control and auditing. Common mechanisms include mTLS with workload certificates, JWT/OIDC tokens for user claims, and SPIFFE IDs for workload identities. Service meshes and identity frameworks (SPIFFE/SPIRE) aim to automate issuance and propagation of short-lived, cryptographic identities to workloads. :contentReference[oaicite:6]{index=6}
+
+\section{Design dimensions and taxonomy}
+We use the following taxonomy to classify systems and papers:
+
+\begin{itemize}
+  \item \textbf{Layer of enforcement}: network (L2/3) vs application/service (L7).
+  \item \textbf{Identity model}: IP-based vs cryptographic workload identity (SPIFFE, mTLS) vs user tokens (JWT/OIDC).
+  \item \textbf{Scope}: intra-VPC, cross-VPC (same provider), cross-region, and cross-provider.
+  \item \textbf{Policy distribution}: central controller vs federated (peer) policy engines.
+  \item \textbf{Transparency to applications}: requires code changes vs transparent sidecar/proxy model.
+\end{itemize}
+
+\section{Existing approaches}
+\subsection{Network-level connectivity and security}
+\textbf{VPC Peering / Transit Gateway / PrivateLink.} These provider primitives enable reachability and can centralize inspection (hub VPC) or provide transitive routing (Transit Gateway). AWS best practices use hub-and-spoke topologies, Transit Gateway route tables, and optional centralized inspection VPCs for IDS/IPS and egress control. However, they do not provide application workload identity propagation as a built-in primitive; identity remains an application concern. :contentReference[oaicite:7]{index=7}
+
+\subsection{Application/service-level identity and transport security}
+\textbf{Service meshes (Istio, Linkerd, Consul).} Service meshes insert sidecar proxies (e.g., Envoy) to handle mutual TLS, traffic management, and telemetry. They can automate workload identity via certificate issuance, enforce L7 policy, and establish secure channels without application changes. Istio has multiple deployment models (single cluster, multi-cluster, federated) and supports cross-cluster/multi-cloud setups through gateways and control plane federation patterns. Service mesh architectures can therefore provide the identity propagation required for zero-trust, but making the mesh span multiple cloud providers and VPCs introduces nontrivial network and trust federation problems. :contentReference[oaicite:8]{index=8}
+
+\subsection{Workload identity standards: SPIFFE and SPIRE}
+SPIFFE defines a standardized identity document (the SPIFFE ID) and SPIRE is the reference implementation that provides workload attestation and certificate issuance. Integrating SPIFFE/SPIRE with service meshes enables uniform workload identity across clusters and clouds, enabling cross-boundary verification of service identity independent of IP addressing. SPIRE federation features (federating trust domains) are a key building block for cross-VPC identity propagation. :contentReference[oaicite:9]{index=9}
+
+\subsection{Hybrid orchestration and vendor whitepapers}
+Cloud vendors and networking vendors publish architectures and whitepapers for hybrid connectivity and multi-VPC scaling. These provide practical patterns (hub VPC inspection, shared services VPC, transit routing, PrivateLink / VPC Endpoints) and note gaps around policy heterogeneity and security group “reference” or sharing features. These vendor artifacts are useful for operational constraints and show where application-level solutions (service mesh + SPIFFE) must integrate with provider routing. :contentReference[oaicite:10]{index=10}
+
+\section{Comparative analysis}
+Table~\ref{tab:compare} summarizes tradeoffs.
+
+\begin{table*}[t]
+\centering
+\caption{Comparison of representative approaches}
+\label{tab:compare}
+\begin{tabular}{@{}lccccp{5cm}@{}}
+\toprule
+System & Routing & Identity propagation & Encryption & Cross-VPC & Notes \\ \midrule
+VPC Peering & L3 (native) & No & No (optional VPN) & Yes (same provider) & Simple but no workload identity. \\
+Transit Gateway & L3 hub & No & IPSec/VPN options & Yes, scalable & Good for hub inspection; network-centric. \\
+PrivateLink / Endpoints & L7 endpoint & Limited & TLS & Yes (private svc) & For private service exposure without full routing. \\
+Istio + mTLS & L7 via sidecars & Yes (certs) & mTLS & Yes (with multi-cluster/mesh) & Application transparent; federation needed for multi-cloud. \\
+SPIFFE/SPIRE & N/A (identity) & Yes (standardized) & Uses TLS certs & Yes (via federation) & Standardizes identities across domains. \\
+SASE / ZTNA & Policy layer (cloud) & Yes (user/service) & Encrypted tunnels & Yes (vendor controlled) & SaaS/cloud vendor model, often proprietary. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Gaps and challenges}
+Across the literature and provider guidance we observe the following gaps:
+
+\begin{enumerate}
+  \item \textbf{Lack of a unified, vendor-agnostic routing + identity standard.} Provider routing focuses on reachability and network security; identity frameworks like SPIFFE address workload identity but do not standardize routing or policy enforcement across providers. Bridging these requires orchestration layers. :contentReference[oaicite:11]{index=11}
+  \item \textbf{Operational complexity for multi-cloud meshes.} Multi-cluster/multi-cloud service meshes need control-plane federation, east-west gateway placement, and trust domain federation; these add deployment and operational complexity. :contentReference[oaicite:12]{index=12}
+  \item \textbf{Policy heterogeneity and auditability.} Different providers implement security groups, ACLs, and logging differently, complicating consistent policy enforcement and centralized audit. Vendor whitepapers highlight the need for centralized egress/inspection but stop short of specifying standardized identity propagation. :contentReference[oaicite:13]{index=13}
+  \item \textbf{Performance and routing policy conflict.} L3 transit routing decisions are orthogonal to L7 identity decisions; coordinating them dynamically (e.g., routing based on identity or risk score) is an open challenge.
+\end{enumerate}
+
+\section{Promising directions}
+We highlight research directions that would address these gaps:
+
+\begin{itemize}
+  \item \textbf{Standardized security envelope}: define a compact, signed security envelope (SPIFFE-like claim set) that can be transported transparently across VPC boundaries, validated at sidecars or enforcement points.
+  \item \textbf{Routing + identity co-design}: research systems that make routing decisions that consider identity and policy (e.g., adaptive routing through inspection VPCs for high-risk identities).
+  \item \textbf{Federated control planes and trust}: improve mechanisms for federating service mesh control planes and SPIRE trust domains with automated brokering, revocation, and cross-provider attestation.
+  \item \textbf{Policy translation layers}: design practical translators that map provider networking primitives (SGs, route tables, TGW route tables) to L7 policy models for centralized reasoning.
+\end{itemize}
+
+\section{Conclusion}
+Hybrid-cloud routing and security-context propagation are complementary problems: robust connectivity must be paired with cryptographic, short-lived workload identities and consistent policy enforcement. A combination of network hubs (Transit Gateways / hybrid links) and application-level meshes (Istio + SPIFFE) currently offers the most practical path, but standardization and simplified federation would make these deployments significantly more easier and more secure. Future work should target unified, vendor-agnostic mechanisms for identity propagation and automated policy/routing coordination.
+
+%%%%%%%%% REFERENCES
+{\small
+\bibliographystyle{ieee_fullname}
+\bibliography{refs}
+}
+
+\end{document}
+

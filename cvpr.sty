@@ -1,0 +1,73 @@
+% CVPR style file
+% Based on the CVPR conference style
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cvpr}[2023/01/01 CVPR Conference Style]
+
+% Page layout
+\setlength{\textheight}{8.875in}
+\setlength{\textwidth}{6.875in}
+\setlength{\columnsep}{0.3125in}
+\setlength{\topmargin}{0in}
+\setlength{\headheight}{0in}
+\setlength{\headsep}{0in}
+\setlength{\parindent}{1em}
+\setlength{\oddsidemargin}{-.304in}
+\setlength{\evensidemargin}{-.304in}
+
+% Section formatting
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+   {-10pt \@plus -4pt \@minus -2pt}%
+   {5pt \@plus 2pt \@minus 1pt}%
+   {\normalfont\large\bfseries}}
+   
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+   {-8pt \@plus -2pt \@minus -1pt}%
+   {3pt \@plus 1pt \@minus 1pt}%
+   {\normalfont\normalsize\bfseries}}
+   
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}%
+   {-6pt \@plus -1pt \@minus -1pt}%
+   {2pt \@plus 1pt}%
+   {\normalfont\normalsize\bfseries}}
+
+% Final copy flag
+\newif\ifcvprfinal
+\cvprfinalfalse
+\def\cvprfinalcopy{\global\cvprfinaltrue}
+
+% Add page numbers for review version
+\ifcvprfinal\pagestyle{empty}
+\else
+  \pagestyle{plain}
+  \def\@oddfoot{\hfil\texttt{CVPR-ID \cvprPaperID}\hfil}
+\fi
+
+% Ruler for page measurements (review mode)
+\newcommand{\ruler}{
+\ifcvprfinal\else
+  \begin{picture}(0,0)
+    \put(-22,3){\tiny \thepage}
+  \end{picture}
+\fi
+}
+
+% Title and author formatting
+\renewcommand{\@maketitle}{%
+  \newpage
+  \null
+  \vskip 2em%
+  \begin{center}%
+  \let \footnote \thanks
+    {\LARGE \@title \par}%
+    \vskip 1.5em%
+    {\large
+      \lineskip .5em%
+      \begin{tabular}[t]{c}%
+        \@author
+      \end{tabular}\par}%
+  \end{center}%
+  \par
+  \vskip 1.5em}
+
+\endinput
